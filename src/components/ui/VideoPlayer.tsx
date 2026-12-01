@@ -31,29 +31,17 @@ export default function VideoPlayer({
   const [isPlaying, setIsPlaying] = useState(false);
   const resolvedYouTubeId = youtubeId ?? extractYouTubeId(src);
 
-  if (resolvedYouTubeId) {
-    return (
-      <div
-        className={`relative w-full aspect-video bg-cream-dark overflow-hidden ${className}`}
-      >
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${resolvedYouTubeId}`}
-          title={title}
-          width="100%"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-          className="w-full h-full border-none"
-        />
-      </div>
-    );
-  }
-
   return (
     <div
-      className={`relative aspect-video bg-cream-dark overflow-hidden flex items-center justify-center group ${className}`}
+      className={`relative w-full aspect-video bg-cream-dark overflow-hidden flex items-center justify-center group ${className}`}
     >
-      {!isPlaying ? (
-        <>
+      {!isPlaying && poster ? (
+        <button
+          type="button"
+          onClick={() => setIsPlaying(true)}
+          aria-label={`Play video: ${title}`}
+          className="relative w-full h-full block cursor-pointer focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-[3px]"
+        >
           <Image
             src={poster}
             alt={title}
@@ -62,20 +50,16 @@ export default function VideoPlayer({
             sizes="(max-width: 820px) 100vw, 60vw"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-navy/20 group-hover:bg-navy/30 transition-colors" />
-
-          {/* 84px Circle Play button */}
-          <button
-            type="button"
-            onClick={() => setIsPlaying(true)}
-            className="group/play relative z-10 w-21 h-21 rounded-full border-[1.5px] border-cream flex items-center justify-center text-cream transition-transform duration-300 ease-out @media(hover:hover):hover:scale-[1.08] focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-[3px]"
-            aria-label={`Play video: ${title}`}
-          >
-            <span className="text-[26px] ml-1 select-none leading-none" aria-hidden="true">
-              ▶
-            </span>
-          </button>
-        </>
+        </button>
+      ) : resolvedYouTubeId ? (
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${resolvedYouTubeId}?autoplay=1&playsinline=1`}
+          title={title}
+          width="100%"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+          className="w-full h-full border-none"
+        />
       ) : src ? (
         <video
           controls

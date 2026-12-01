@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import Wrap from "@/components/ui/Wrap";
 import Reveal from "@/components/ui/Reveal";
@@ -28,6 +29,7 @@ function extractYouTubeId(url?: string): string | null {
 
 export default function WatchListen({}: WatchListenProps = {}) {
   const [activeVideo, setActiveVideo] = useState<VideoItem>(videosData[0]);
+  const [isPlaying, setIsPlaying] = useState(false);
   const sideVideos = videosData.filter((v) => v.file !== activeVideo?.file);
   const activeYouTubeId = extractYouTubeId(activeVideo?.file);
 
@@ -54,17 +56,34 @@ export default function WatchListen({}: WatchListenProps = {}) {
           {/* Left: Main player (60% on desktop) */}
           <div className="w-full flex flex-col">
             {activeVideo ? (
-              <div className="w-full aspect-video bg-navy overflow-hidden border border-cream/20 rounded-none">
+              <div className="relative w-full aspect-video bg-navy overflow-hidden border border-cream/20 rounded-none">
                 {activeYouTubeId ? (
-                  <iframe
-                    key={activeYouTubeId}
-                    src={`https://www.youtube-nocookie.com/embed/${activeYouTubeId}`}
-                    title={activeVideo.title}
-                    width="100%"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    className="w-full h-full border-none"
-                  />
+                  !isPlaying && activeVideo.poster ? (
+                    <button
+                      type="button"
+                      onClick={() => setIsPlaying(true)}
+                      aria-label={`Play video: ${activeVideo.title}`}
+                      className="relative w-full h-full block cursor-pointer focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
+                    >
+                      <Image
+                        src={activeVideo.poster}
+                        alt={activeVideo.title}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 60vw"
+                        className="object-cover"
+                      />
+                    </button>
+                  ) : (
+                    <iframe
+                      key={activeYouTubeId}
+                      src={`https://www.youtube-nocookie.com/embed/${activeYouTubeId}?autoplay=1&playsinline=1`}
+                      title={activeVideo.title}
+                      width="100%"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="w-full h-full border-none"
+                    />
+                  )
                 ) : (
                   <video
                     key={activeVideo.file}
@@ -94,10 +113,23 @@ export default function WatchListen({}: WatchListenProps = {}) {
                 <button
                   key={`${video.file}-${idx}`}
                   type="button"
-                  onClick={() => setActiveVideo(video)}
+                  onClick={() => {
+                    setActiveVideo(video);
+                    setIsPlaying(false);
+                  }}
                   className="grid grid-cols-[160px_1fr] gap-4 items-center pb-5 border-b border-cream/[0.18] text-left cursor-pointer group focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
                 >
-                  <div className="relative aspect-video bg-navy overflow-hidden border border-cream/20 rounded-none shrink-0" />
+                  <div className="relative aspect-video bg-navy overflow-hidden border border-cream/20 rounded-none shrink-0">
+                    {video.poster && (
+                      <Image
+                        src={video.poster}
+                        alt={video.title}
+                        fill
+                        sizes="160px"
+                        className="object-cover"
+                      />
+                    )}
+                  </div>
                   <div className="flex flex-col min-w-0">
                     {video.date && (
                       <span className="font-body text-xs uppercase tracking-wider text-gold-text mb-1 block">
