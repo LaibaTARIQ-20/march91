@@ -301,8 +301,11 @@
 }
 
 @keyframes shm {
-  to {
+  from {
     transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
   }
 }
 
@@ -396,11 +399,13 @@
   }
   .shm {
     display: flex;
-    gap: 20px;
+    gap: 16px;
     width: max-content;
-    animation: shm 30s linear infinite;
+    animation: shm 36s linear infinite;
   }
-  .shm:hover {
+  .shm:hover,
+  .shm:focus-within,
+  .shm:active {
     animation-play-state: paused;
   }
   .qa {

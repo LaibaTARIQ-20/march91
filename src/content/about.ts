@@ -12,5 +12,6 @@ export const aboutContent = {
     { name: "Anusha Khan", role: "Managing Editor" },
     { name: "Syed Muhammad Abbas Shah", role: "Creative Director" },
     { name: "Ameed Irfan", role: "Head of Affairs" },
+    { name: "Laiba Noor", role: "Website Developer " },
   ],
 } as const;

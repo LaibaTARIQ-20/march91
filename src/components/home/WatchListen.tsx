@@ -18,9 +18,18 @@ type WatchListenProps = {
   showPlaceholders?: boolean;
 };
 
+function extractYouTubeId(url?: string): string | null {
+  if (!url) return null;
+  const match = url.match(
+    /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/
+  );
+  return match ? match[1] : null;
+}
+
 export default function WatchListen({}: WatchListenProps = {}) {
   const [activeVideo, setActiveVideo] = useState<VideoItem>(videosData[0]);
   const sideVideos = videosData.filter((v) => v.file !== activeVideo?.file);
+  const activeYouTubeId = extractYouTubeId(activeVideo?.file);
 
   return (
     <section className="bg-navy text-cream py-16 desk:py-24" aria-label="Watch & Listen">
@@ -46,17 +55,29 @@ export default function WatchListen({}: WatchListenProps = {}) {
           <div className="w-full flex flex-col">
             {activeVideo ? (
               <div className="w-full aspect-video bg-navy overflow-hidden border border-cream/20 rounded-none">
-                <video
-                  key={activeVideo.file}
-                  controls
-                  playsInline
-                  preload="metadata"
-                  poster={activeVideo.poster ?? undefined}
-                  className="w-full h-full object-cover"
-                >
-                  <source src={activeVideo.file} type="video/mp4" />
-                  Your browser does not support the video tag.
-                </video>
+                {activeYouTubeId ? (
+                  <iframe
+                    key={activeYouTubeId}
+                    src={`https://www.youtube-nocookie.com/embed/${activeYouTubeId}`}
+                    title={activeVideo.title}
+                    width="100%"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="w-full h-full border-none"
+                  />
+                ) : (
+                  <video
+                    key={activeVideo.file}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    poster={activeVideo.poster ?? undefined}
+                    className="w-full h-full object-cover"
+                  >
+                    <source src={activeVideo.file} type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                )}
               </div>
             ) : null}
             {activeVideo?.title && (
@@ -76,11 +97,7 @@ export default function WatchListen({}: WatchListenProps = {}) {
                   onClick={() => setActiveVideo(video)}
                   className="grid grid-cols-[160px_1fr] gap-4 items-center pb-5 border-b border-cream/[0.18] text-left cursor-pointer group focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
                 >
-                  <div className="relative aspect-video bg-navy overflow-hidden border border-cream/20 rounded-none flex items-center justify-center shrink-0">
-                    <span className="text-[20px] text-cream/70 leading-none group-hover:text-gold-text transition-colors" aria-hidden="true">
-                      ▶
-                    </span>
-                  </div>
+                  <div className="relative aspect-video bg-navy overflow-hidden border border-cream/20 rounded-none shrink-0" />
                   <div className="flex flex-col min-w-0">
                     {video.date && (
                       <span className="font-body text-xs uppercase tracking-wider text-gold-text mb-1 block">

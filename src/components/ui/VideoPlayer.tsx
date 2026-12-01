@@ -11,6 +11,15 @@ type VideoPlayerProps = {
   className?: string;
   priority?: boolean;
 };
+
+function extractYouTubeId(url?: string): string | null {
+  if (!url) return null;
+  const match = url.match(
+    /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/
+  );
+  return match ? match[1] : null;
+}
+
 export default function VideoPlayer({
   poster,
   title,
@@ -20,6 +29,24 @@ export default function VideoPlayer({
   priority = false,
 }: VideoPlayerProps) {
   const [isPlaying, setIsPlaying] = useState(false);
+  const resolvedYouTubeId = youtubeId ?? extractYouTubeId(src);
+
+  if (resolvedYouTubeId) {
+    return (
+      <div
+        className={`relative w-full aspect-video bg-cream-dark overflow-hidden ${className}`}
+      >
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${resolvedYouTubeId}`}
+          title={title}
+          width="100%"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+          className="w-full h-full border-none"
+        />
+      </div>
+    );
+  }
 
   return (
     <div
@@ -37,11 +64,11 @@ export default function VideoPlayer({
           />
           <div className="absolute inset-0 bg-navy/20 group-hover:bg-navy/30 transition-colors" />
 
-          {/* 84px Circle Play button with expanding ring and 1.08 scale */}
+          {/* 84px Circle Play button */}
           <button
             type="button"
             onClick={() => setIsPlaying(true)}
-            className="group/play relative z-10 w-21 h-21 rounded-full border-[1.5px] border-cream flex items-center justify-center text-cream transition-transform duration-300 ease-out @media(hover:hover):hover:scale-[1.08] focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-[3px] before:content-[''] before:absolute before:inset-0 before:rounded-full before:border before:border-cream before:transition-all before:duration-700 before:ease-out before:opacity-0 before:scale-100 @media(hover:hover):hover:before:scale-150 @media(hover:hover):hover:before:opacity-0 motion-reduce:transform-none motion-reduce:before:hidden"
+            className="group/play relative z-10 w-21 h-21 rounded-full border-[1.5px] border-cream flex items-center justify-center text-cream transition-transform duration-300 ease-out @media(hover:hover):hover:scale-[1.08] focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-[3px]"
             aria-label={`Play video: ${title}`}
           >
             <span className="text-[26px] ml-1 select-none leading-none" aria-hidden="true">
@@ -49,14 +76,6 @@ export default function VideoPlayer({
             </span>
           </button>
         </>
-      ) : youtubeId ? (
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&playsinline=1`}
-          title={title}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-          className="w-full h-full border-none"
-        />
       ) : src ? (
         <video
           controls

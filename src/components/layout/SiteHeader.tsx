@@ -29,7 +29,7 @@ export default function SiteHeader() {
         {/* NUST logo — top-left corner */}
         <div className="absolute top-3 left-3 md:top-5 md:left-6 z-10">
           <Image
-            src="/logos/NUST-emblem.png"
+            src="/images/logos/NUST-emblem.png"
             alt="National University of Sciences & Technology (NUST) emblem"
             width={961}
             height={947}

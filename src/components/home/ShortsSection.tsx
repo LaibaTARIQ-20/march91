@@ -11,8 +11,9 @@ type ShortsSectionProps = {
 };
 
 export default function ShortsSection({}: ShortsSectionProps) {
-  // Render the 8 most recent reels
+  // Render the 8 most recent reels, duplicated for a seamless marquee loop
   const recentReels = reelsData.slice(0, 8);
+  const marqueeReels = [...recentReels, ...recentReels];
 
   return (
     <section className="bg-cream-dark py-16 desk:py-24 overflow-hidden" aria-label="March '91 Shorts">
@@ -32,12 +33,12 @@ export default function ShortsSection({}: ShortsSectionProps) {
           </ButtonLink>
         </div>
 
-        {/* Horizontal row of cards: scrolls inside its container on mobile, w-48 on mobile, w-56 from sm up */}
-        <div className="w-full overflow-x-auto no-scrollbar pb-4 pt-1">
-          <div className="flex gap-4 w-max min-w-full">
-            {recentReels.map((reel) => (
+        {/* Continuous marquee row (pauses on hover, touch, or keyboard focus) */}
+        <div className="w-full overflow-hidden motion-reduce:overflow-x-auto no-scrollbar pb-4 pt-1">
+          <div className="shm">
+            {marqueeReels.map((reel, idx) => (
               <div
-                key={reel.url}
+                key={`${reel.url}-${idx}`}
                 className="w-48 sm:w-56 shrink-0"
               >
                 <ReelCard

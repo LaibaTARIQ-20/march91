@@ -36,16 +36,6 @@ export default function ReelCard({ url, poster, title }: ReelCardProps) {
           </span>
         </div>
       )}
-
-      {/* Play icon: 48px circle, --color-navy background, cream arrow, centred over poster */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <span
-          className="w-12 h-12 rounded-full bg-navy flex items-center justify-center text-cream shadow-none transition-transform duration-200 desk:group-hover:scale-110"
-          aria-hidden="true"
-        >
-          <span className="text-[18px] ml-1 leading-none">&rarr;</span>
-        </span>
-      </div>
     </a>
   );
 }
