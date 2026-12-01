@@ -2,6 +2,17 @@ import type { Review } from "@/types";
 
 export const reviews: Review[] = [
   {
+    id: "3-idiots",
+    title: "3 Idiots",
+    poster: "/images/posters/3-idiots.jpg",
+    writer: "Hadia Yousaf",
+    text: [
+      "There are movies you watch, movies you remember and movies that become a part of your life. 3 idiots belongs to the last category. Whenever I rewatch it, I forget that I'm watching a coming of age movie and instead it feels like a vlog made by my closest friends. In between Rancho's experiments, Farhan's internal conflicts and Raju's worries I realised that this movie describes what every university student goes through - and has answers for their every doubt. You do not need to worry about grades, towards the end of your university you won't remember that one quiz you failed or the quiz you aced. What you will remember are the people sitting beside you while you failed and the same people who were next to you while you celebrated. You'll remember the spontaneous plans, the random 3 am hostel conversations and the 5 minute arguments about who ate the last lays packet. Finding your people in such a big university is hard, but friendships don't need to be built on big declarations but on the little things :making maggi together, going to the NMC with your friend and most importantly, showing up when it actually matters.",
+      "But it wouldn't be a Bollywood movie without having some serious aspect to it. 3 idiots talks about academic pressure, parental expectations and fear of failure all of which are constantly in the back of our minds. But Rancho's philosophy of chasing excellence rather than success is exactly what we all need to hear because what point is there truly to have the grades on paper but not the passion in the heart?",
+      "3 idiots isn't just a movie for me, it's more of a conversation I have with my friend at 3 am when everything seems to be going wrong and just talking to them makes all my doubts and worries go away. After all, according to Rancho's famous words, \"All Is Well\"."
+    ],
+  },
+  {
     id: "perfect-days",
     title: "Perfect Days",
     poster: "/images/posters/perfect-days.webp",

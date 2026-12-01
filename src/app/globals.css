@@ -415,29 +415,9 @@
   .db {
     animation: db 14s infinite;
   }
-  .nust-logo-spin {
-    animation: nust-spin 12s linear infinite;
-    display: block;
-  }
-  .nust-logo-spin:hover {
-    animation-play-state: paused;
-  }
-}
-
-@keyframes nust-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nust-logo-spin {
-    animation: none;
-    transform: none;
-  }
   .cv {
     opacity: 1;
     transform: none;

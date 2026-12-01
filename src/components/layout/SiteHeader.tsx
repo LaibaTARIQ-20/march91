@@ -26,15 +26,14 @@ export default function SiteHeader() {
           </Link>
         </p>
 
-        {/* NUST logo — top-right corner, 16px from top and right */}
-        <div className="absolute top-4 right-4 z-10 pointer-events-auto">
+        {/* NUST logo — top-left corner */}
+        <div className="absolute top-3 left-3 md:top-5 md:left-6 z-10">
           <Image
-            src="/images/logos/NUST-logo.png"
-            alt="NUST official"
-            width={104}
-            height={28}
-            className="nust-logo-spin w-[40px] md:w-[56px] h-auto object-contain"
-            unoptimized
+            src="/logos/NUST-emblem.png"
+            alt="National University of Sciences & Technology (NUST) emblem"
+            width={961}
+            height={947}
+            className="w-[44px] md:w-[80px] h-auto"
           />
         </div>
 

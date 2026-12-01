@@ -12,7 +12,7 @@ export default function ReviewList() {
     <div className="border-t border-line py-12">
       {/* Group heading and writer */}
       <div className="mb-10">
-        <span className="kicker block">Film Dispatches</span>
+        <span className="kicker block">Movie Reviews</span>
         <h2 className="h2 mt-2 font-display font-black text-navy">
           Hadeed&#8217;s <em className="font-medium italic">Reviews</em>
         </h2>
