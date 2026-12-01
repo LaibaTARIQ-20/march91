@@ -8,9 +8,9 @@ type AlsoInThisIssueProps = {
 
 export default function AlsoInThisIssue({ coverLines }: AlsoInThisIssueProps) {
   const pitchBlock = (
-    <a
-      href="mailto:march91.magazine@gmail.com"
-      aria-label="Pitch a Story by email"
+    <Link
+      href="/send-your-word"
+      aria-label="Pitch a Story"
       className="mt-6 w-full flex items-center justify-between gap-4 border-2 border-gold bg-cream p-6 hover:bg-cream-dark transition-colors focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
     >
       <div className="flex flex-col min-w-0">
@@ -27,7 +27,7 @@ export default function AlsoInThisIssue({ coverLines }: AlsoInThisIssueProps) {
       >
         <span className="text-[18px] leading-none">&rarr;</span>
       </span>
-    </a>
+    </Link>
   );
 
   return (
