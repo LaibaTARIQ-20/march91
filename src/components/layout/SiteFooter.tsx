@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { sections } from "@/content/sections";
 import { siteConfig } from "@/content/site-config";
 import Container from "@/components/layout/Container";
@@ -23,6 +24,21 @@ export default function SiteFooter() {
             <p className="text-[13px] leading-[1.8] text-cream-dark max-w-65 font-body mt-3">
               {siteConfig.tagline}
             </p>
+            <a
+              href="https://nust.edu.pk/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="NUST official website"
+              className="mt-5 inline-block opacity-90 hover:opacity-100 transition-opacity focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
+            >
+              <Image
+                src="/images/logos/NUST-emblem.png"
+                alt="National University of Sciences & Technology (NUST) emblem"
+                width={961}
+                height={947}
+                className="w-12 h-auto brightness-0 invert"
+              />
+            </a>
           </div>
 
           {/* Column 2: Sections */}

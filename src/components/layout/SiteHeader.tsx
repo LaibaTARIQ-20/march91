@@ -28,13 +28,21 @@ export default function SiteHeader() {
 
         {/* NUST logo — top-left corner */}
         <div className="absolute top-3 left-3 md:top-5 md:left-6 z-10">
-          <Image
-            src="/images/logos/NUST-emblem.png"
-            alt="National University of Sciences & Technology (NUST) emblem"
-            width={961}
-            height={947}
-            className="w-[44px] md:w-[80px] h-auto"
-          />
+          <a
+            href="https://nust.edu.pk/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="NUST official website"
+            className="inline-block hover:opacity-85 transition-opacity focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
+          >
+            <Image
+              src="/images/logos/NUST-emblem.png"
+              alt="National University of Sciences & Technology (NUST) emblem"
+              width={961}
+              height={947}
+              className="w-[44px] md:w-[80px] h-auto"
+            />
+          </a>
         </div>
 
         {/* Hamburger — visible only below desk (821px) */}
