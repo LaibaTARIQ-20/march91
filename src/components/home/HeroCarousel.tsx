@@ -195,7 +195,7 @@ export default function HeroCarousel({ slides, coverLines }: HeroCarouselProps) 
           </div>
 
           {/* ── Column 2: Center Cover Image (full image, uncropped; natural aspect 810/1013) ── */}
-          <div className="relative w-full aspect-[810/1013] max-w-[500px] mx-auto self-start bg-cream-dark overflow-hidden border border-line rounded-none">
+          <div className="relative w-full aspect-[810/1013] max-w-[500px] mx-auto self-start bg-cream-dark overflow-hidden border border-line rounded-none min-w-0">
             {slides.map((s, idx) => {
               const isActive = idx === current;
               return (
@@ -221,7 +221,7 @@ export default function HeroCarousel({ slides, coverLines }: HeroCarouselProps) 
           </div>
 
           {/* ── Column 3: Sidebar (Desktop: 3rd column; Tablet: full-width row; Mobile: below image) ── */}
-          <div className="pt-4 md:col-span-2 lg:col-span-1 flex flex-col justify-start">
+          <div className="pt-4 md:col-span-2 lg:col-span-1 flex flex-col justify-start min-w-0">
             <AlsoInThisIssue coverLines={coverLines} />
           </div>
 

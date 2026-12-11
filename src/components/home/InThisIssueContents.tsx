@@ -47,7 +47,7 @@ export default function InThisIssueContents({ articles }: InThisIssueContentsPro
                       Grid columns: thumbnail 106px, title 220px, excerpt flexible (max 240px), READ link 96px.
                       Gap between items: 24px. Align items top.
                   */}
-                  <div className="relative z-10 hidden md:grid md:grid-cols-[106px_220px_minmax(0,240px)_96px] md:gap-6 md:items-start min-w-0">
+                  <div className="relative z-10 hidden lg:grid lg:grid-cols-[106px_minmax(0,1.2fr)_minmax(0,1fr)_auto] lg:gap-4 xl:gap-6 lg:items-start min-w-0">
                     {/* Thumbnail: 106px wide, 142px tall, object-fit cover */}
                     <div className="relative w-[106px] h-[142px] overflow-hidden flex-shrink-0 border border-line rounded-none min-w-0">
                       {image ? (
@@ -89,7 +89,7 @@ export default function InThisIssueContents({ articles }: InThisIssueContentsPro
                       One column. Thumbnail left (80px wide, 112px tall),
                       title and excerpt stacked on right, READ link below excerpt.
                   */}
-                  <div className="relative z-10 grid grid-cols-[80px_1fr] gap-4 items-start md:hidden min-w-0">
+                  <div className="relative z-10 grid grid-cols-[80px_1fr] gap-4 items-start lg:hidden min-w-0">
                     {/* Mobile Thumbnail: 80px wide, 112px tall */}
                     <div className="relative w-[80px] h-[112px] overflow-hidden flex-shrink-0 border border-line rounded-none min-w-0">
                       {image ? (
